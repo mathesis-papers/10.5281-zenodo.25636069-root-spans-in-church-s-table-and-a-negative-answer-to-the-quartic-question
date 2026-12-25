@@ -1,0 +1,336 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern,amsmath,amssymb,amsthm,booktabs,array}
+\usepackage[margin=1in]{geometry}
+\usepackage[colorlinks=true,allcolors=blue]{hyperref}
+\usepackage{xurl}
+\hypersetup{pdftitle={Root spans in Church's table and a negative answer to the quartic question of Chatterjee, Sharma and Tiwari},pdfauthor={Haobo Ma; Wenlin Zhang},pdfsubject={Prescribed coefficients of quartics; CC BY 4.0}}
+
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newcommand{\F}{\mathbb F}
+\DeclareMathOperator{\Tr}{Tr}
+\title{Root spans in Church's table and a negative answer to the quartic question of Chatterjee, Sharma and Tiwari}
+\author{Haobo Ma\\\small ChronoAI Pte Ltd, Singapore
+\and Wenlin Zhang\\\small National University of Singapore\\\small ChronoAI Pte Ltd, Singapore}
+\date{25 December 2026}
+
+\begin{document}
+\maketitle
+\begin{abstract}
+Church's exponent table (1935, p.~204) answers the first open problem
+of Chatterjee, Sharma and Tiwari (arXiv:2501.04999v3, \S5, p.~17)
+negatively by ruling out the last terms $0X+3$ for monic irreducible
+quartics of exponent $208$ over $\F_5$.
+The norm restriction in Shimizu's README (with Claude Sonnet~5.5,
+9 October 2026, Results 2) excludes norms $1$ and $4$, whereas $3$ is
+attainable.
+We refine Hou's sufficient condition for quartic normality to a formula
+for the span dimension of the roots of every monic irreducible quartic
+over a finite field of odd order. Applying it to six scaling orbits
+separates Church's $24$ quartics of exponent $208$ into eight $1$-normal
+and sixteen normal quartics and gives their counts for every prescribed pair.
+\end{abstract}
+
+\section{Which coefficients can occur?}
+Under \emph{Open Problems}, Chatterjee, Sharma and Tiwari write
+\cite[\S5, first bullet, p.~17]{CST}
+\begin{quote}
+\textquotedblleft For $m=4$, are the conditions $q^m\equiv 1\pmod 3$ and
+$q\equiv 1\pmod 4$ sufficient to ensure the existence of a
+$3$-primitive $1$-normal polynomial over $\F_q$ of degree $m$ with last
+two prescribed coefficients?\textquotedblright
+\end{quote}
+The answer is no. Both congruences hold at $q=5$. The prescription
+allows every $a\in\F_q$ and $b\in\F_q^\times$
+\cite[\S4.3, p.~16]{CST}, with last terms $-aX+b$.
+For a root $x$ of degree four these coefficients satisfy
+$b=N(x)$ and $a=b\Tr(x^{-1})$,
+where $N$ and $\Tr$ denote norm and trace from $\F_{q^4}$ to $\F_q$
+\cite[Lemma~3.1, p.~5]{CST}. Indeed, the triple products of the four
+roots are $b$ times their inverses. A degree-four root is $r$-primitive
+if it has order $(q^4-1)/r$ and $k$-normal if its conjugates span a
+space of dimension $4-k$ over $\F_q$. Its monic minimal polynomial
+inherits these terms. Normal means $k=0$ \cite[\S1, p.~1]{CST}.
+
+At $q=5$, the required order is $208$. By the constant-term formula
+of Church \cite[p.~199]{Church}, the order of $b=x^{156}$ is
+$208/\gcd(208,156)=4$. Thus $b=1,4$ already fail.
+Shimizu's README with Claude Sonnet~5.5
+\cite[Results 2, \emph{Norm range}]{S} gives this restriction for
+$q=5$ and $r=3$ in connection with Theorem~3.7 of \cite{CST}.
+Shimizu credits Claude for assistance with the computations and
+GPT for independent checks \cite[\emph{Scope and honesty about method}]{S}.
+
+Both $2$ and $3$ occur as norms. Church lists the quartics with
+their exponents, that is, the orders of their roots
+\cite[p.~204]{Church}. The table gives all $24$ monic quartics of exponent $208$
+and shows that none ends in $0X+3$. To distinguish the $1$-normal
+quartics within these data, we compute the span dimension directly
+from the coefficients.
+
+\section{A coefficient test for the span dimension}
+In the notation of Theorem~\ref{rank}, substitution of the coefficients
+of $f$ into Hou's three quartic factors
+\cite[(3.2) and Theorem~3.1, p.~5, Appendix A4, p.~13]{Hou} gives
+\[
+ \theta_{4,1}=-4h,\qquad \theta_{4,2}=-64Q^2,\qquad \theta_{4,4}=-8H.
+\]
+Their product is $-2048hQ^2H$. Thus Hou's criterion gives normality
+when $hQH\ne0$ in odd characteristic. We prove the converse and
+compute the dimension in every vanishing case.
+
+\begin{theorem}\label{rank}
+Let $f$ be a monic irreducible quartic over a finite field $\F_q$ of
+odd order. Let $h$ be minus one quarter of its cubic coefficient and write
+\[
+ f(Y+h)=Y^4+P Y^2+QY+R,\qquad H=Q^2+2P^3-8PR.
+\]
+The dimension over $\F_q$ of the span of the four roots is
+\[
+ 4-[h=0]-[Q=0]-[H=0],
+\]
+where brackets denote indicators.
+\end{theorem}
+\begin{proof}
+Let $z_0,z_1,z_2,z_3$ be the roots of $f(Y+h)$ in Frobenius order,
+so $z_j^q=z_{j+1}$ with subscripts modulo four. Their sum is zero.
+Write the opposite pairs as
+\[
+ z_0,z_2=C\pm u,\qquad z_1,z_3=-C\pm v.
+\]
+Then $C^q=-C$, $u^q=v$ and $v^q=-u$. The original roots span
+exactly the space generated by $h,C,u,v$, by taking sums and differences.
+The first two generators belong to the $+1$ and $-1$ eigenspaces of
+Frobenius. Its square fixes both and negates $u,v$, so the two
+contributions are independent. Since $u,v$ are nonzero, their span
+has dimension one precisely when $u^2+v^2=0$. Indeed, if
+$v=\lambda u$ with $\lambda\in\F_q$, applying Frobenius gives
+$\lambda^2=-1$. Conversely, if $(v/u)^2=-1$, then
+$(v/u)^q=-u/v=v/u$.
+
+Expanding the product of the two quadratic factors gives
+\[
+ P=-2C^2-u^2-v^2,\qquad Q=2C(v^2-u^2),\qquad
+ R=(C^2-u^2)(C^2-v^2).
+\]
+Here $v^2\ne u^2$, since $v=\pm u$ contradicts $v^q=-u$.
+Thus $Q=0$ detects $C=0$. For the depressed quartic, Conrad's cubic
+resolvent is $R_3(U)=U^3-PU^2-4RU+4PR-Q^2$
+\cite[(3.6)--(3.7), p.~6]{Conrad}. Its shift
+\[
+ D(T)=R_3(T+P)=T(T+P)^2-4RT-Q^2
+\]
+has exactly one root in $\F_q$ by \cite[Corollary~3.8, p.~9]{Conrad},
+since Frobenius generates a cyclic group of order four on the roots
+of the separable irreducible quartic. The opposite pairing gives the root
+$z_0z_2+z_1z_3-P=(z_0+z_2)^2=4C^2$, which lies in $\F_q$ since $C^q=-C$.
+Since $D(-2P)=-H$, we have
+\[
+ H=0\ \Longleftrightarrow\ -2P=4C^2\
+ \Longleftrightarrow\ u^2+v^2=0.
+\]
+Adding the dimensions gives the formula.
+\end{proof}
+
+\begin{corollary}\label{bound}
+For an odd prime power $q$, $a\in\F_q$ and $b\in\F_q^\times$,
+at most $5(q-1)$ monic irreducible quartics over $\F_q$ ending in
+$-aX+b$ have roots spanning a space of dimension three over $\F_q$.
+For $a=0$ the bound improves to $4(q-1)$. If $q\equiv3\pmod4$,
+the respective bounds are $2(q-1)$ and $q-1$.
+\end{corollary}
+\begin{proof}
+Write $f=X^4-4hX^3+wX^2-aX+b$. At fixed $h\ne0$,
+\[
+ P=w-6h^2,\qquad Q=2hw-8h^3-a,\qquad R=wh^2-3h^4-ah+b.
+\]
+As polynomials in $w$, $Q$ is linear and $H$ is cubic with leading
+coefficient $2$. For $h\ne0$, Hou's criterion
+\cite[Theorem~3.1 and Appendix A4]{Hou}, also recovered by
+Theorem~\ref{rank}, forces $QH=0$ in dimension three.
+This leaves at most four choices of $w$.
+At $h=0$ we have at most $q-1$ choices since $f(1)\ne0$ excludes
+one value of $w$. If also $a=0$, then $Q=0$, so the dimension is
+at most two. Finally, when $q\equiv3\pmod4$, $-1$ is a nonsquare
+in $\F_q$. The proof of Theorem~\ref{rank} then rules out $H=0$,
+leaving at most one choice per nonzero $h$.
+\end{proof}
+
+\section{Six scaling orbits over the field of five elements}
+\begin{theorem}\label{counts}
+For $a\in\F_5$, $b\in\F_5^\times$ and $1\le d\le4$, let $C_d(a,b)$ count
+monic irreducible quartics over $\F_5$ ending in $-aX+b$ whose roots have
+order $208$ and span a space of dimension $d$ over $\F_5$.
+The counts for the indicated pairs are
+\[
+\begin{array}{c|cc}
+ (a,b)& C_3(a,b)& C_4(a,b)\\ \hline
+ (0,2)&4&0\\
+ (a,2),\ a\ne0&0&2\\
+ (a,3),\ a\ne0&1&2
+\end{array}
+\]
+All unlisted counts vanish.
+\end{theorem}
+
+Church uses scaled polynomials to determine exponents
+\cite[p.~199]{Church}. Choudhary and Pisolkar show that nonzero base-field
+scalars preserve $k$-normality and identify the scalars preserving
+the order condition, giving equal counts on cosets for ordinary trace
+\cite[Lemma~2.8, p.~5, Lemma~5.2, pp.~11--12, Theorem~5.3, p.~12]{CP}.
+Their example over $\F_5$ uses order $52$ \cite[Example~4.5, p.~11]{CP}.
+Here we fix the norm as well and prove freeness on polynomials.
+
+\begin{proposition}\label{scaling}
+Let $q$ be a prime power with $q^4\equiv1\pmod3$ and $q\equiv1\pmod4$.
+On monic irreducible quartics $f$ over $\F_q$ whose roots have order
+$M=(q^4-1)/3$, the group $\{c\in\F_q^\times:c^4=1\}$ acts freely by
+$f(X)\mapsto f(X/c)$. It preserves the dimension of the $\F_q$-span
+of the roots and sends the last terms $-aX+b$ to $-c^{-1}aX+b$,
+where $a\in\F_q$ and $b\in\F_q^\times$.
+Consequently, for fixed constant term and span dimension the count with
+$a=0$ is divisible by four, and the count is constant on each orbit of
+nonzero $a$ under these scalars.
+\end{proposition}
+\begin{proof}
+Let $x$ be a root. The cyclic group $\langle x\rangle$ contains all
+four fourth roots of unity since $8\mid M$. Write $c=x^{jM/4}$.
+Every prime dividing $M$ divides $M/4$, so $1+jM/4$ is coprime to $M$.
+Thus $cx$ has order $M$. Its conjugates are the conjugates of $x$
+multiplied by $c$, proving the dimension assertion. Substitution gives
+the stated coefficients and preserves monicity since $c^4=1$.
+
+If the polynomial is fixed, then $cx=x^{q^i}$ for some $0\le i<4$.
+Hence $x^4$ is fixed by the $i$th power of Frobenius. If $i\ne0$, its
+fixed field lies in $\F_{q^2}$, whereas
+\[
+ \operatorname{ord}(x^4)=M/4=(q^2-1)(q^2+1)/12>q^2-1
+\]
+because $q\ge5$. Thus $i=0$ and $c=1$. The group has four elements
+since $4\mid q-1$, giving the two counting assertions.
+\end{proof}
+
+\newpage
+\begin{proof}[Proof of Theorem~\ref{counts}]
+For each of the following six polynomials, the first column lists
+coefficients in descending order. The next two columns give the
+remainders of powers of $X$ modulo the polynomial, with the four
+digits in \emph{ascending} order, starting at the constant term.
+The remaining columns use Theorem~\ref{rank}, with $d$ the span dimension.
+\begin{center}
+\begin{tabular}{ccc|ccccc|c}
+\toprule
+$f$ & $X^{16}$ & $X^{104}$ & $h$ & $P$ & $Q$ & $R$ & $H$ & $d$\\
+\midrule
+$10223$ & $4202$ & $4000$ & 0&2&2&3&2&3\\
+$11133$ & $0430$ & $4000$ & 1&0&2&4&4&4\\
+$11213$ & $1433$ & $4000$ & 1&1&2&3&2&4\\
+$11142$ & $2420$ & $4000$ & 1&0&3&4&4&4\\
+$11222$ & $1341$ & $4000$ & 1&1&3&3&2&4\\
+$11402$ & $2431$ & $4000$ & 1&3&0&3&2&3\\
+\bottomrule
+\end{tabular}
+\end{center}
+To check both powers for $f=X^4+sX^3+wX^2-aX+b$, start at $(1,0,0,0)$ and iterate
+\[
+ (A,B,C,D)\longmapsto(-bD,A+aD,B-wD,C-sD).
+\]
+This is multiplication by $X$ modulo $f$. Each $f$ divides the separable
+polynomial $X^{104}+1$. Every root has order dividing $208=16\cdot13$
+but not $104$, hence order $16$ or $208$. Since
+$X^{16}\not\equiv1\bmod f$, some root has order $208$.
+Because $208\mid 5^4-1$, this root belongs to $\F_{625}$.
+Its order exceeds $5^2-1$, so it lies in neither proper subfield.
+It therefore has degree four, proving irreducibility of $f$.
+
+The five representatives with cubic coefficient $1$ are distinct
+and only the identity scalar preserves that coefficient.
+The remaining representative has cubic coefficient zero.
+Proposition~\ref{scaling} thus gives six disjoint orbits of size four.
+They exhaust the $\varphi(208)/4=24$ polynomials \cite[p.~199]{Church}, since the cyclic
+group $\F_{625}^\times$ has $96$ elements of order $208$ and each
+quartic accounts for four.
+
+Each orbit with nonzero linear coefficient takes all four nonzero
+values once. At norm $3$ the first row has dimension three
+and the next two have dimension four. At norm $2$ the two rows
+with nonzero linear coefficient have dimension four. The last row
+has dimension three and contributes four times to $(0,2)$.
+This agrees with the earlier trureturing enumeration by Codex
+cited below.
+\end{proof}
+
+\paragraph{The attainable norm $3$.}
+Church's exponent table \cite[p.~204]{Church} gives the following
+seven monic irreducible quartics ending in $0X+3$ and their orders.
+The coefficient strings also occur in \cite{OEIS}.
+\[
+\begin{array}{c|c}
+\text{coefficient strings}&\text{root order}\\ \hline
+10003&16\\
+10203,\ 10303&48\\
+11303,\ 12203,\ 13203,\ 14303&624
+\end{array}
+\]
+The first return to $1$ in the recurrence gives each order \cite[p.~199]{Church}.
+
+\paragraph{Verification.}
+The earlier \href{https://github.com/the-omega-institute/trureturing/blob/34e86ffb8272e24ad8a9ad987b1620c3a69736c7/Problems/chatterjee-sharma-tiwari-2025-quartic.md\#L110-L114}{trureturing computation by Codex}
+found $16$ elements of order $208$ with norm $2$, inverse trace zero
+and span dimension three, accounting for four quartics at $(0,2)$.
+The linked \href{https://github.com/the-omega-institute/trureturing/blob/feadde8997c5bcae9a56bf0d09e71c92247c3d08/D5/S3/Arith/FiniteFields/ChatterjeeSharmaTiwariQuarticRefutation.lean}{Lean proof}
+(\texttt{result}) refutes the universal prescription (\texttt{claim})
+at $q=5$, $(a,b)=(0,3)$, without using the dimension condition.
+The span formula, bounds and orbit counts have written proofs above,
+with the displayed power remainders verified by finite calculation.
+
+\newpage
+\begin{thebibliography}{9}
+\bibitem{CST} K. Chatterjee, R. K. Sharma and S. K. Tiwari,
+\emph{$r$-primitive $k$-normal polynomials over finite fields with last
+two coefficients prescribed}, \href{https://arxiv.org/pdf/2501.04999v3}{arXiv:2501.04999v3}
+(16 April 2025).
+\bibitem{Church} R. Church,
+\emph{Tables of Irreducible Polynomials for the First Four Prime Moduli},
+Annals of Mathematics (2) \textbf{36} (1935), 198--209.
+\href{https://doi.org/10.2307/1968675}{doi:10.2307/1968675}.
+\bibitem{S} H. Shimizu, with Claude Sonnet~5.5,
+\emph{Two finite-field existence problems: AP pairs with prescribed
+norms in characteristic 3, and last two coefficients of $r$-primitive
+$k$-normal polynomials},
+\href{https://github.com/yygotm/ap-norms-char3-and-rpk/blob/8420e1dd75a86be912007e52c8f89ee81d492d1f/README.md}{README},
+Results 2 and \emph{Scope and honesty about method} (9 October 2026).
+\bibitem{Hou} X.-D. Hou,
+\emph{A Criterion for the Normality of Polynomials over Finite Fields
+Based on Their Coefficients},
+\href{https://arxiv.org/pdf/2212.04978v2}{arXiv:2212.04978v2}
+(2 August 2023), cited by preprint numbering.
+Finite Fields and Their Applications \textbf{93} (2024), 102313.
+\href{https://doi.org/10.1016/j.ffa.2023.102313}{doi:10.1016/j.ffa.2023.102313}.
+\bibitem{Conrad} K. Conrad,
+\href{https://kconrad.math.uconn.edu/blurbs/galoistheory/cubicquartic.pdf}{\emph{Galois Groups of Cubics and Quartics (Not in Characteristic 2)}},
+\S3, pp.~6--9.
+\bibitem{OEIS} N. J. A. Sloane, \emph{Coefficients of monic irreducible
+polynomials over GF(5) listed in lexicographic order},
+\href{https://oeis.org/A058945}{OEIS A058945}, 13 January 2001,
+\href{https://oeis.org/history?seq=A058945}{revision 17 of 5 November 2025},
+\href{https://oeis.org/A058945/b058945.txt}{table by T. D. Noe},
+indices 57, 69, 74, 107, 129, 159 and 197.
+\bibitem{CP} A. Choudhary and S. Pisolkar,
+\emph{The trace distribution of $r$-primitive $k$-normal elements of finite fields},
+\href{https://arxiv.org/pdf/2610.39510v1}{arXiv:2610.39510v1} (29 October 2026).
+\end{thebibliography}
+\smallskip
+\noindent\small Copyright \copyright\ 2026 Haobo Ma and Wenlin Zhang.
+Licensed under Creative Commons Attribution 4.0 International (CC BY 4.0).
+\end{document}
