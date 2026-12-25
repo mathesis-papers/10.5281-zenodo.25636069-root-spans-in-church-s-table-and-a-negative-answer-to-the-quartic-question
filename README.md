@@ -5,13 +5,15 @@
 Church’s exponent table (1935, p. 204) answers the first open problem of Chatterjee, Sharma and Tiwari (arXiv:2501.04999v3, §5, p. 17) negatively by ruling out the last terms 0X + 3 for monic irreducible quartics of exponent 208 over F₅. The norm restriction in Shimizu’s README (with Claude Sonnet 5.5, 9 October 2026, Results 2) excludes norms 1 and 4, whereas 3 is attainable. We refine Hou’s sufficient condition for quartic normality to a formula for the span dimension of the roots of every monic irreducible quartic over a finite field of odd order. Applying it to six scaling orbits separates Church’s 24 quartics of exponent 208 into eight 1-normal and sixteen normal quartics and gives their counts for every prescribed pair.
 
 - PDF: [frozen public file](paper.pdf)
+- DOI: [https://doi.org/10.5281/zenodo.25636070](https://doi.org/10.5281/zenodo.25636070)
+- Concept DOI: [https://doi.org/10.5281/zenodo.25636069](https://doi.org/10.5281/zenodo.25636069)
 - License: CC-BY-4.0
 - Version: 4
 - Mathesis record: [chatterjee-sharma-tiwari-2025-quartic](https://mathesis-omega-research.apps.chrono-ai.fun/papers/chatterjee-sharma-tiwari-2025-quartic?version=4)
 
 ## How to cite
 
-Haobo Ma, Wenlin Zhang (2026). Root spans in Church's table and a negative answer to the quartic question of Chatterjee, Sharma and Tiwari. Mathesis, version 4. https://mathesis-omega-research.apps.chrono-ai.fun/papers/chatterjee-sharma-tiwari-2025-quartic?version=4
+Haobo Ma, Wenlin Zhang (2026). Root spans in Church's table and a negative answer to the quartic question of Chatterjee, Sharma and Tiwari. Mathesis, version 4. https://doi.org/10.5281/zenodo.25636070
 
 ## Statement progress
 
